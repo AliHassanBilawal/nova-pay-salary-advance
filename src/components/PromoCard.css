@@ -1,0 +1,48 @@
+.promo-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  background: var(--alpha-white-16);
+  color: var(--text-white);
+  text-align: start;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    scale var(--duration-fast) var(--easing-standard);
+}
+
+.promo-card:active {
+  background: var(--alpha-white-45);
+  scale: 0.99;
+}
+
+.promo-card__tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-field);
+  height: var(--size-field);
+  border-radius: var(--radius-md);
+  /* the second 16% layer that gives the tile its lift */
+  background: var(--alpha-white-16);
+}
+
+.promo-card--alert .promo-card__tile {
+  background: var(--bg-accent-100);
+  color: var(--text-accent-600);
+}
+
+.promo-card__text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.promo-card__body {
+  color: var(--gray-300);
+}

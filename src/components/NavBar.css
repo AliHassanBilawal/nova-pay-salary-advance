@@ -1,0 +1,37 @@
+.nav-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  height: var(--size-navbar);
+  padding-inline: var(--spacing-xl);
+  color: var(--text-white);
+}
+
+.nav-bar__title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+/* A 24px glyph box, widened to the 44px touch minimum without shifting it. */
+.nav-bar__back {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  margin-inline-start: calc(-1 * var(--spacing-md));
+  padding-inline-start: var(--spacing-md);
+  color: inherit;
+  border-radius: var(--radius-full);
+}
+
+.nav-bar__back:active {
+  background: var(--alpha-white-16);
+}
+
+.nav-bar__spacer {
+  flex: none;
+  width: var(--size-icon);
+}

@@ -1,0 +1,40 @@
+.bottom-bar {
+  /* Outside the scrolling area, so it is pinned by the layout itself — no
+     sticky positioning, and nothing can scroll underneath it. */
+  flex: none;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding-inline: var(--spacing-xl);
+  padding-top: var(--spacing-lg);
+  /* The design's 24px padding sits ON TOP of the home indicator, not instead
+     of it — max() would swallow the design padding on any phone whose inset is
+     larger than 24px. Being additive also means the bar's own white fills the
+     safe area, so the surface reaches the bottom edge of the screen. */
+  padding-bottom: calc(var(--spacing-2xl) + env(safe-area-inset-bottom));
+  border-radius: var(--x-radius-16) var(--x-radius-16) 0 0;
+  background: var(--bg-white);
+  box-shadow: var(--elevation-bottom-bar);
+}
+
+.bottom-bar__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+}
+
+.bottom-bar__summary-label {
+  flex: 1;
+  min-width: 0;
+  color: var(--text-neutral-500);
+}
+
+.bottom-bar__summary-value {
+  flex: none;
+  text-align: end;
+  white-space: nowrap;
+  color: var(--gray-700);
+}

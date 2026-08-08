@@ -1,0 +1,102 @@
+.hero-card {
+  --pill-height: 29px;
+  --pill-inset-right: 38px;
+  /* --pill-width is measured and set by HeroCard.tsx. */
+
+  /* How much gradient shows around the pill where the card is cut away. */
+  --notch-gap: 5px;
+  --notch-height: calc(var(--pill-height) + 2 * var(--notch-gap));
+  --notch-width: calc(var(--pill-width) + 2 * var(--notch-gap));
+  --notch-right: calc(var(--pill-inset-right) - var(--notch-gap));
+  --notch-top: calc(-1 * var(--notch-height) / 2);
+
+  position: relative;
+  width: 100%;
+  /* leaves room for the pill, which straddles the card's top edge */
+  margin-top: calc(var(--pill-height) / 2);
+}
+
+/*
+  Top corners only.
+
+  In Figma the card keeps a full 20px radius, but the sheet is a later sibling
+  that overlaps it — by 16px on About your limit (card bottom 329, sheet top
+  313). The sheet covers the bottom corners, so the join reads as a straight
+  line. Squaring the bottom here produces exactly that join without depending
+  on an overlap distance that changes whenever the copy rewraps.
+*/
+.hero-card__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--alpha-white-16);
+}
+
+/*
+  The notch.
+
+  Four mask layers: the whole card, then a stadium built from two round caps
+  and the bar between them. The three stadium layers are unioned together
+  (`add`), and the card layer is XOR'd against that union (`exclude`) — so what
+  is left is the card with a pill-shaped hole, and the night gradient shows
+  straight through the gap.
+
+  Built from gradients rather than a fixed SVG so the hole tracks the pill's
+  real width. Nothing here is artwork: two circles and a rectangle.
+*/
+.hero-card__fill--notched {
+  --cap: radial-gradient(circle closest-side, var(--mask-opaque) 100%, transparent 100%);
+  --solid: linear-gradient(var(--mask-opaque), var(--mask-opaque));
+
+  -webkit-mask-image: var(--solid), var(--cap), var(--cap), var(--solid);
+  -webkit-mask-composite: xor, source-over, source-over, source-over;
+  mask-image: var(--solid), var(--cap), var(--cap), var(--solid);
+  mask-composite: exclude, add, add, add;
+  mask-repeat: no-repeat;
+  mask-size:
+    100% 100%,
+    var(--notch-height) var(--notch-height),
+    var(--notch-height) var(--notch-height),
+    calc(var(--notch-width) - var(--notch-height)) var(--notch-height);
+  mask-position:
+    center,
+    /* right cap */ right var(--notch-right) top var(--notch-top),
+    /* left cap  */
+      right calc(var(--notch-right) + var(--notch-width) - var(--notch-height))
+      top var(--notch-top),
+    /* bar       */
+      right calc(var(--notch-right) + var(--notch-height) / 2) top
+      var(--notch-top);
+}
+
+.hero-card__pill {
+  position: absolute;
+  top: calc(-1 * var(--pill-height) / 2);
+  right: var(--pill-inset-right);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--pill-height);
+  padding-inline: var(--spacing-md);
+  border-radius: var(--x-radius-88);
+  background: var(--alpha-white-16);
+  color: var(--gray-200);
+  white-space: nowrap;
+}
+
+.hero-card__copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xl);
+}
+
+.hero-card__headline {
+  color: var(--text-white);
+}
+
+.hero-card__body {
+  color: var(--gray-300);
+}

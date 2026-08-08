@@ -1,0 +1,77 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  /* No gap: the space above the body belongs to the body, so it collapses
+     with it. A gap here would leave a 16px hole when the panel is closed. */
+  width: 100%;
+  padding: var(--spacing-lg);
+  border: var(--border) solid var(--border-neutral-200);
+  border-radius: var(--radius-md);
+  /* Grey-filled, per the Accordion component (56:74) as used on 2 · Before you
+     accept. An earlier pass took these values from the detached "Disclosure"
+     frame in the full-scroll artboard, which is a one-off with a white fill, a
+     1.2px border and a 16px radius — not what the component ships. */
+  background: var(--bg-neutral-100);
+}
+
+.accordion__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  width: 100%;
+  text-align: start;
+}
+
+.accordion__title {
+  color: var(--gray-700);
+}
+
+.accordion__chevron {
+  color: var(--gray-700);
+  transition: transform var(--duration-base) var(--easing-standard);
+}
+
+.accordion__chevron--open {
+  transform: rotate(180deg);
+}
+
+/*
+  Height animation without a measured pixel height: a one-row grid whose track
+  goes 0fr -> 1fr. The body is the grid item and clips itself, so the panel
+  expands and collapses to its natural height at any copy length.
+*/
+.accordion__reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-base) var(--easing-standard);
+}
+
+.accordion__reveal--open {
+  grid-template-rows: 1fr;
+}
+
+.accordion__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  overflow: hidden;
+}
+
+/* The header-to-body spacing sits on the first child, not on the clipping
+   box — padding on the grid item is not clipped by a 0fr track, so it would
+   leave a sliver showing when the panel is closed. */
+.accordion__lead {
+  padding-top: var(--spacing-md);
+}
+
+.accordion__lead,
+.accordion__paragraph {
+  color: var(--text-gray-400);
+}
+
+.accordion__rule {
+  width: 100%;
+  height: var(--stroke-hairline);
+  background: var(--border-neutral-200);
+}

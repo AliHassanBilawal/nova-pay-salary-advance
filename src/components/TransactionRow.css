@@ -1,0 +1,60 @@
+.transaction-row {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.transaction-row__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding-block: var(--spacing-md);
+}
+
+.transaction-row__tile {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+}
+
+/* Type drives the tint. */
+.transaction-row__tile--bill { background: var(--bg-brand-50);   color: var(--text-brand); }
+.transaction-row__tile--out  { background: var(--bg-accent-50);  color: var(--text-accent-600); }
+.transaction-row__tile--in   { background: var(--bg-success-50); color: var(--text-success-700); }
+
+.transaction-row__text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.transaction-row__title {
+  color: var(--gray-700);
+}
+
+.transaction-row__time {
+  color: var(--text-gray-400);
+}
+
+.transaction-row__amount {
+  flex: none;
+  text-align: end;
+  white-space: nowrap;
+  color: var(--gray-700);
+}
+
+.transaction-row__amount--in {
+  color: var(--text-success-700);
+}
+
+.transaction-row__divider {
+  width: 100%;
+  height: var(--stroke-hairline);
+  background: var(--border-dadada);
+}

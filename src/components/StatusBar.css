@@ -1,0 +1,54 @@
+.status-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--size-statusbar);
+  padding-inline: var(--spacing-2xl);
+  /* Sits under the notch on a real phone, so it pads itself down. */
+  padding-top: env(safe-area-inset-top);
+  box-sizing: content-box;
+  color: var(--text-white);
+}
+
+.status-bar__glyphs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-bar__cellular {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.status-bar__cellular i {
+  width: 3px;
+  border-radius: 1px;
+  background: var(--text-white);
+}
+
+.status-bar__cellular i:nth-child(1) { height: 4px; }
+.status-bar__cellular i:nth-child(2) { height: 6px; }
+.status-bar__cellular i:nth-child(3) { height: 8px; }
+.status-bar__cellular i:nth-child(4) { height: 10px; }
+
+.status-bar__wifi {
+  --icon-size: 16px;
+  height: 12px;
+}
+
+.status-bar__battery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 14px;
+  border-radius: 5px;
+  background: var(--text-white);
+  color: var(--night-900);
+  font-size: var(--size-10);
+  line-height: var(--line-10);
+  font-weight: var(--weight-semibold);
+}

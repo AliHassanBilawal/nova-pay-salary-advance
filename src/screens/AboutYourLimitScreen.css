@@ -1,0 +1,11 @@
+.about-limit__card {
+  gap: var(--spacing-md);
+}
+
+.about-limit__title {
+  color: var(--text-gray-800);
+}
+
+.about-limit__body {
+  color: var(--text-gray-400);
+}

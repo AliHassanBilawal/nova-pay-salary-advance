@@ -1,0 +1,77 @@
+.home {
+  display: flex;
+  flex-direction: column;
+}
+
+.home__top {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: 0 var(--spacing-lg) var(--spacing-xl);
+}
+
+.home__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.home__brand {
+  color: var(--text-white);
+}
+
+.home__balance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.home__balance-label {
+  color: var(--gray-100);
+}
+
+.home__balance-amount {
+  color: var(--text-white);
+}
+
+.home__account {
+  color: var(--gray-300);
+}
+
+.home__actions {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.home__sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding-top: var(--spacing-sm);
+  border-radius: var(--radius-device) var(--radius-device) 0 0;
+  background: var(--bg-white);
+}
+
+.home__grabber {
+  align-self: center;
+  width: var(--size-grabber-width);
+  height: var(--size-grabber-height);
+  border-radius: var(--radius-full);
+  background: var(--bg-neutral-300);
+}
+
+.home__activity {
+  /* The design's list ends the frame with no bottom padding, and Home has no
+     bottom bar, so there is no room to reserve for the Scenarios chip without
+     pushing the screen into a scroll. The chip floats over the last row's
+     lower edge instead, which is what a floating control does. */
+  padding: 0 var(--spacing-xl) env(safe-area-inset-bottom);
+}
+
+.home__group-heading {
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-sm);
+  color: var(--text-gray-400);
+}

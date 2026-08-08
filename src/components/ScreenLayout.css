@@ -1,0 +1,43 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+}
+
+/* No bottom padding: in every frame the sheet's top edge meets the hero card's
+   bottom, so the card reads as tucked under it. */
+.screen__night {
+  flex: none;
+  padding: var(--spacing-2xl) var(--spacing-lg) 0;
+}
+
+/* The body owns the sheet and the content as two layers, so the sheet can sit
+   behind cards that overlap its top edge. */
+.screen__body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.screen__sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-device) var(--radius-device) 0 0;
+}
+
+/* Floating: the sheet starts partway down, so the first card straddles it. */
+.screen__body--floating .screen__sheet {
+  top: var(--sheet-top);
+}
+
+.screen__sheet--white { background: var(--bg-white); }
+.screen__sheet--muted { background: var(--bg-neutral-50); }
+
+.screen__content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-2xl);
+}

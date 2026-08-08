@@ -1,0 +1,301 @@
+/* ============================================================================
+   NOVA Pay — design tokens
+   Pulled from the Figma file "NOVA Pay" (pages: Colors, Typography, Foundations).
+   Nothing else in this codebase may contain a hardcoded colour or size.
+
+   ---------------------------------------------------------------------------
+   NAMING RULE
+   ---------------------------------------------------------------------------
+   Figma names are kept byte-identical wherever they are legal CSS custom
+   property names. A CSS custom property is a <dashed-ident>, so it cannot
+   contain "/", ":", "#", "[", "]" or a space. The handful of Figma names that
+   use those characters are sanitised by one rule:
+
+       "/" and ":"  ->  "-"        brackets, "#" and spaces  ->  stripped
+
+   Full mapping of every sanitised name (18 of them):
+
+       rounded-[40px]                ->  --rounded-40px
+       from-[#14122E]                ->  --from-14122e
+       via-[#241F5C]                 ->  --via-241f5c
+       to-[#322B84]                  ->  --to-322b84
+       Gradient/Night                ->  --gradient-night
+       text-white/70                 ->  --text-white-70
+       border-white/16               ->  --border-white-16
+       body background               ->  --body-background
+       active:bg-brand-pressed       ->  --active-bg-brand-pressed
+       disabled:bg-neutral-300       ->  --disabled-bg-neutral-300
+       bg-black/40                   ->  --bg-black-40
+       placeholder:text-neutral-500  ->  --placeholder-text-neutral-500
+       disabled:text-neutral-500     ->  --disabled-text-neutral-500
+       disabled:text-neutral-300     ->  --disabled-text-neutral-300
+       border-[#E6E6E6]              ->  --border-e6e6e6
+       border-[#DADADA]              ->  --border-dadada
+       focus:border-brand            ->  --focus-border-brand
+       focus:ring-brand/30           ->  --focus-ring-brand-30
+
+   Foundations-page tokens (spacing, radius, sizing, stroke) are documented in
+   Figma with a "/" separator — spacing/lg, radius/md, size/control-lg — so the
+   same rule applies: --spacing-lg, --radius-md, --size-control-lg.
+
+   ---------------------------------------------------------------------------
+   DELIBERATE DIVERGENCES FROM FIGMA  (see README, "Flagged system issues")
+   ---------------------------------------------------------------------------
+   Three values are NOT inherited from the design file. Each is marked A11Y
+   below, with the original Figma value kept beside it.
+   ============================================================================ */
+
+:root {
+  /* ==========================================================================
+     COLOUR — brand
+     ========================================================================== */
+  --brand-50: #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-400: #818cf8;
+  --brand-default: #4f46e5;
+  --brand-pressed: #3730a3;
+  --brand-800: #312e81;
+
+  /* COLOUR — accent (warning / caution) */
+  --accent-50: #fff7e6;
+  --accent-100: #fdecc8;
+  --accent-default: #f59e0b;
+  --accent-600: #b45309;
+
+  /* COLOUR — success.
+     The Colors page publishes only success/default. The activity feed's credit
+     rows use a 50 tint and a 700 text shade that exist in the screen frames but
+     were never promoted to variables — added here, flagged in the README. */
+  --success-default: #1e9e5a;
+  --success-50: #e6f5ec;
+  --success-700: #157843;
+  --bg-success-50: var(--success-50);
+  --text-success-700: var(--success-700);
+
+  /* COLOUR — neutral ramp */
+  --neutral-50: #fafafa;
+  --neutral-100: #f2f2f2;
+  --neutral-200: #ececec;
+  --neutral-300: #d9d9d9;
+  --neutral-500: #808080;
+  --neutral-700: #4d4d4d;
+  --neutral-900: #1a1a1a;
+
+  /* COLOUR — gray ramp (the one the screens actually use) */
+  --gray-25: #fcfcfd;
+  --gray-50: #f9fafb;
+  --gray-100: #f2f4f7;
+  --gray-200: #e4e7ec;
+  --gray-300: #d0d5dd;
+  /* A11Y: Figma has --gray-400: #98a2b3, which measures 2.83:1 on white and
+     fails the 4.5:1 minimum for body text. It is used as a text colour on
+     Choose amount, About your limit and the accordion bodies. Darkened to
+     #5b6472 (5.35:1). The border-facing token below keeps the Figma value,
+     because a 1px border carries no text-contrast requirement. */
+  --gray-400: #5b6472;
+  --gray-500: #667085;
+  --gray-600: #475467;
+  --gray-700: #344054;
+  --gray-800: #1d2939;
+  --gray-900: #101828;
+
+  /* COLOUR — night gradient (the advance flow's dark header) */
+  --night-900: #14122e;
+  --night-700: #241f5c;
+  --night-500: #322b84;
+  --from-14122e: #14122e;
+  --via-241f5c: #241f5c;
+  --to-322b84: #322b84;
+  --gradient-night: linear-gradient(
+    180deg,
+    var(--from-14122e) 0%,
+    var(--via-241f5c) 17.308%,
+    var(--to-322b84) 100%
+  );
+
+  /* COLOUR — base + alpha */
+  --base-white: #ffffff;
+  --base-black: #000000;
+  --alpha-black-40: #00000066;
+  --alpha-black-08: #00000014;
+  --alpha-black-10: #0000001a;
+  --alpha-brand-30: #4f46e54d;
+  --alpha-white-70: #ffffffb2;
+  --alpha-white-16: #ffffff29;
+  /* A11Y addition — see --on-night-* below. Not a Figma token. */
+  --alpha-white-45: #ffffff73;
+
+  /* ==========================================================================
+     COLOUR — semantic aliases, exactly as Figma names them
+     ========================================================================== */
+
+  /* text */
+  --text-neutral-900: #101828;
+  --text-neutral-700: #344054;
+  --text-neutral-500: #667085;
+  --text-accent-600: #b45309;
+  --text-white: #ffffff;
+  --text-white-70: #ffffffb2;
+  --text-brand: #4f46e5;
+  --text-gray-800: #1d2939;
+  --text-gray-600: #475467;
+  --text-gray-400: var(--gray-400); /* A11Y — inherits the darkened value */
+  --placeholder-text-neutral-500: #667085;
+  --disabled-text-neutral-500: #667085;
+  --disabled-text-neutral-300: #d0d5dd;
+
+  /* background */
+  --bg-white: #ffffff;
+  --bg-neutral-50: #f9fafb;
+  --bg-neutral-100: #f2f4f7;
+  --bg-neutral-200: #e4e7ec;
+  --bg-neutral-300: #d0d5dd;
+  --bg-gray-25: #fcfcfd;
+  --bg-brand: #4f46e5;
+  --bg-brand-50: #eef2ff;
+  --bg-brand-100: #e0e7ff;
+  --bg-accent: #f59e0b;
+  --bg-accent-50: #fff7e6;
+  --bg-accent-100: #fdecc8;
+  --bg-success: #1e9e5a;
+  --bg-black-40: #00000066;
+  --active-bg-brand-pressed: #3730a3;
+  --disabled-bg-neutral-300: #d0d5dd;
+  --body-background: #e4e7ec;
+  --escaped-app-canvas: #e9eaee;
+
+  /* border */
+  --border-neutral-100: #f2f4f7;
+  --border-neutral-200: #e4e7ec;
+  --border-neutral-300: #d0d5dd;
+  --border-brand-100: #e0e7ff;
+  --border-accent-100: #fdecc8;
+  --border-gray-400: #98a2b3; /* Figma value kept — border, not text */
+  --border-white-16: #ffffff29;
+  /* SentHeroCard's faint ring (Ellipse 78): #F4F6FF at 10%. */
+  --ring-on-night: #f4f6ff1a;
+  --border-e6e6e6: #e4e7ec;
+  --border-dadada: #e4e7ec;
+  --escaped-card-border: #e6e6e6;
+  --escaped-list-divider: #dadada;
+  --focus-border-brand: #4f46e5;
+  --focus-ring-brand-30: #4f46e54d;
+
+  /* A11Y: an interactive control needs 3:1 against its background. The violet
+     --bg-brand on the night gradient measures 2.42:1, so a primary action
+     sitting directly on night uses a white fill with a violet label instead,
+     and a secondary action uses a 45% white outline. Violet fills are for
+     light surfaces only. Consumed by Button surface="night". */
+  --on-night-action-fill: var(--base-white);
+  --on-night-action-label: var(--brand-default);
+  --on-night-action-border: var(--alpha-white-45);
+
+  /* ==========================================================================
+     SPACING — Foundations, 4px base grid
+     ========================================================================== */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px; /* the workhorse: surface padding + screen gutter */
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+
+  /* ==========================================================================
+     RADIUS — Foundations
+     ========================================================================== */
+  --radius-sm: 8px;
+  --radius-md: 12px; /* Button, TextField, Toast */
+  --radius-lg: 20px; /* Card, Panel, Sheet */
+  --radius-full: 9999px;
+  --radius-device: 28px; /* the sheet's top corners */
+  --radius-screen: 40px;
+  --rounded-md: var(--radius-md); /* real Figma variable, aliased */
+  --rounded-40px: var(--radius-screen);
+
+  /* ==========================================================================
+     SIZING + STROKE — Foundations
+     ========================================================================== */
+  --size-control-md: 44px;
+  --size-control-lg: 56px;
+  --size-field: 48px;
+  --size-appbar: 56px;
+  --size-navbar: 48px;
+  --size-avatar: 36px;
+  --size-icon: 20px;
+  --size-grabber-width: 40px;
+  --size-grabber-height: 4px;
+  --size-viewport-width: 390px;
+  --size-statusbar: 54px;
+  --stroke-hairline: 1px;
+  --stroke-focus-ring: 2px;
+  --border: 1px; /* real Figma variable */
+
+  /* ==========================================================================
+     ELEVATION — Foundations. NovaKit is flat; depth is the 1px border.
+     ========================================================================== */
+  --elevation-card: 0 1px 3px var(--alpha-black-08);
+  --elevation-bottom-bar: 0 0 12.5px var(--alpha-black-10);
+  --elevation-raised: 0 0 25px var(--alpha-black-10);
+  /* SentHeroCard's tick disc (Ellipse 79 drop shadow): #4263EB at 20%. */
+  --elevation-sent-badge: 0 4px 20px #4263eb33;
+
+  /* --------------------------------------------------------------------------
+     OFF-TOKEN LITERALS
+     Two measurements in the screen frames are not on the Foundations scale. They
+     are kept exact rather than snapped to the nearest token, so the build
+     matches the design and the inconsistency stays visible in one place.
+     Both are listed in the README as consolidation candidates.
+     -------------------------------------------------------------------------- */
+  --x-radius-16: 16px;  /* Accordion + BottomBar top corners (scale has 12, 20) */
+  --x-radius-88: 88px;  /* HeroCard eyebrow pill                                */
+
+  /* --------------------------------------------------------------------------
+     MASK STOP — not a colour.
+     The notch cut-outs on HeroCard and SentHeroCard are CSS masks, where only
+     the alpha channel is read: opaque means "keep this pixel". This is that
+     opaque stop. It must never be swapped for a palette token, because a
+     token with any transparency would silently make the card semi-visible.
+     -------------------------------------------------------------------------- */
+  --mask-opaque: #000;
+
+  /* ==========================================================================
+     TYPOGRAPHY — Typography page. One ramp, every even size 10 to 40.
+     ========================================================================== */
+  --family-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --size-10: 10px;   --line-10: 14px;
+  --size-12: 12px;   --line-12: 16px;
+  --size-14: 14px;   --line-14: 20px;
+  --size-16: 16px;   --line-16: 24px;
+  --size-18: 18px;   --line-18: 26px;
+  --size-20: 20px;   --line-20: 28px;
+  --size-22: 22px;   --line-22: 30px;
+  --size-24: 24px;   --line-24: 32px;
+  --size-26: 26px;   --line-26: 34px;
+  --size-28: 28px;   --line-28: 36px;
+  --size-30: 30px;   --line-30: 38px;
+  --size-32: 32px;   --line-32: 40px;
+  --size-34: 34px;   --line-34: 42px;
+  --size-36: 36px;   --line-36: 44px;
+  --size-38: 38px;   --line-38: 46px;
+  --size-40: 40px;   --line-40: 48px;
+
+  /* Tracking loosens nothing and tightens above 24, per the Typography page. */
+  --tracking-normal: 0px;
+  --tracking-tight: -0.2px;
+  --tracking-tighter: -0.5px; /* the 36px cost-card amount */
+
+  /* ==========================================================================
+     MOTION — durations are zeroed under prefers-reduced-motion in base.css
+     ========================================================================== */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}

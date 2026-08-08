@@ -1,0 +1,19 @@
+.choose-amount__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.choose-amount__title {
+  color: var(--gray-700);
+}
+
+.choose-amount__subtitle {
+  color: var(--text-gray-400);
+}
+
+.choose-amount__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}

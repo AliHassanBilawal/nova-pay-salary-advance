@@ -1,0 +1,56 @@
+.callout {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-lg);
+  border: var(--border) solid;
+  border-radius: var(--radius-md);
+}
+
+.callout__icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-avatar);
+  height: var(--size-avatar);
+  border-radius: var(--radius-md);
+}
+
+.callout__text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---- Info: states the true cost ------------------------------------------ */
+
+.callout--info {
+  background: var(--bg-brand-50);
+  border-color: var(--border-brand-100);
+}
+
+.callout--info .callout__icon {
+  background: var(--bg-brand-100);
+  color: var(--text-brand);
+}
+
+.callout--info .callout__text {
+  color: var(--text-brand);
+}
+
+/* ---- Caution: sets an expectation about what happens next ---------------- */
+
+.callout--caution {
+  background: var(--bg-accent-50);
+  border-color: var(--border-accent-100);
+}
+
+.callout--caution .callout__icon {
+  background: var(--bg-accent-100);
+  color: var(--text-accent-600);
+}
+
+.callout--caution .callout__text {
+  color: var(--text-accent-600);
+}

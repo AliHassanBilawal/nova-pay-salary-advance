@@ -1,0 +1,89 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding-inline: var(--spacing-xl);
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    border-color var(--duration-fast) var(--easing-standard),
+    scale var(--duration-fast) var(--easing-standard);
+}
+
+/* Press feedback. Mobile-first, so there is no hover state anywhere. */
+.button:active:not(:disabled) {
+  scale: 0.98;
+}
+
+/* Size = the control height only. The label size is set separately. */
+.button--md { height: var(--size-control-md); }
+.button--lg { height: var(--size-control-lg); }
+
+.button--label-sm { font-size: var(--size-14); line-height: var(--line-14); font-weight: var(--weight-semibold); }
+.button--label-md { font-size: var(--size-16); line-height: var(--line-16); font-weight: var(--weight-semibold); }
+.button--label-lg { font-size: var(--size-20); line-height: var(--line-20); font-weight: var(--weight-semibold); }
+
+/* ---- Light surface (a white sheet or card) ------------------------------- */
+
+.button--on-light.button--primary {
+  background: var(--bg-brand);
+  color: var(--text-white);
+}
+
+.button--on-light.button--primary:active:not(:disabled) {
+  background: var(--active-bg-brand-pressed);
+}
+
+.button--on-light.button--secondary {
+  background: var(--bg-white);
+  color: var(--text-neutral-700);
+  border: var(--stroke-hairline) solid var(--border-neutral-200);
+}
+
+.button--on-light.button--secondary:active:not(:disabled) {
+  background: var(--bg-neutral-50);
+}
+
+/* ---- Night surface (directly on the gradient) ---------------------------- */
+/* A11Y: the violet fill is 2.42:1 on night, below the 3:1 an interactive
+   control needs, so primary inverts to a white fill with a violet label. */
+
+.button--on-night.button--primary {
+  background: var(--on-night-action-fill);
+  color: var(--on-night-action-label);
+}
+
+.button--on-night.button--primary:active:not(:disabled) {
+  background: var(--gray-100);
+}
+
+.button--on-night.button--secondary {
+  background: transparent;
+  color: var(--text-white);
+  border: var(--stroke-hairline) solid var(--on-night-action-border);
+}
+
+.button--on-night.button--secondary:active:not(:disabled) {
+  background: var(--alpha-white-16);
+}
+
+/* ---- Disabled ------------------------------------------------------------ */
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.button--primary:disabled {
+  background: var(--disabled-bg-neutral-300);
+  color: var(--text-white);
+}
+
+.button--secondary:disabled {
+  /* Figma drops this to neutral/300 (1.6:1 on white). Using neutral/500
+     instead — see README, "Flagged system issues". */
+  color: var(--disabled-text-neutral-500);
+  border-color: var(--border-neutral-200);
+}

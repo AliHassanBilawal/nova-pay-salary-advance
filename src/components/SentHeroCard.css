@@ -1,0 +1,108 @@
+.sent-hero {
+  /* From the component: the badge is 100px and the card overlaps it by 22px,
+     so the card's top edge crosses the badge 78px down. */
+  --badge-size: 100px;
+  --badge-overlap: 22px;
+  /* How far the concave notch dips below the card's top edge, measured off the
+     exported path (it bottoms out at y=89 against a top edge at y=55). */
+  --notch-depth: 34px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* ---- The badge ------------------------------------------------------------ */
+
+.sent-hero__badge {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  margin-bottom: calc(-1 * var(--badge-overlap));
+}
+
+/* Ellipse 78: r=49 with a 2px stroke, so a 100px box with a 2px border. */
+.sent-hero__ring {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ring-on-night);
+  border-radius: var(--radius-full);
+}
+
+/* Ellipse 79: 70.732px, centred in the 100px box. */
+.sent-hero__disc {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 70.732px;
+  height: 70.732px;
+  border-radius: var(--radius-full);
+  background: var(--bg-white);
+  box-shadow: var(--elevation-sent-badge);
+}
+
+.sent-hero__tick {
+  height: 20.26px;
+  color: var(--text-brand);
+}
+
+/* ---- The card -------------------------------------------------------------
+   Two mask layers, unioned:
+
+     1. the exported Subtract path, pinned to the top at its natural aspect —
+        this is what draws the concave notch and the top corners;
+     2. a plain rectangle from just below the notch to the bottom, which fills
+        the body at whatever height the copy needs.
+
+   Splitting it this way keeps the notch at its true size no matter how tall
+   the card grows, which a single stretched mask would not. The bottom corners
+   stay square because the sheet overlaps them.
+   -------------------------------------------------------------------------- */
+
+.sent-hero__card {
+  --shape: url("../assets/shapes/sent-hero-card.svg");
+  --solid: linear-gradient(var(--mask-opaque), var(--mask-opaque));
+
+  width: 100%;
+  background: var(--alpha-white-16);
+
+  -webkit-mask-image: var(--shape), var(--solid);
+  -webkit-mask-repeat: no-repeat, no-repeat;
+  -webkit-mask-position: top center, bottom center;
+  -webkit-mask-composite: source-over;
+  mask-image: var(--shape), var(--solid);
+  mask-repeat: no-repeat, no-repeat;
+  mask-position: top center, bottom center;
+  mask-composite: add;
+  mask-size:
+    100% auto,
+    100% calc(100% - var(--notch-depth));
+  -webkit-mask-size:
+    100% auto,
+    100% calc(100% - var(--notch-depth));
+}
+
+.sent-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  /* Clears the notch. In the component the copy starts 53px below the card's
+     top edge (Copy top 131.47, card top 78). */
+  padding: 53px var(--spacing-xl) var(--spacing-xl);
+}
+
+.sent-hero__amount {
+  color: var(--text-white);
+}
+
+.sent-hero__caption {
+  text-align: center;
+  color: var(--gray-300);
+}

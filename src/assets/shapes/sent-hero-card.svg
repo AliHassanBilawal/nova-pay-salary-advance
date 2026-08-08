@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="358" height="245.591" viewBox="55 55 358 245.591" fill="none">
+<!-- Figma: SentHeroCard > Subtract (104:8802). Path exported verbatim; the
+     viewBox crops the 55px drop-shadow bleed so the box is the card itself.
+     Used as a CSS mask, so the fill is alpha only - the colour comes from the
+     element's background token. -->
+<path d="M395 55C404.941 55 413 63.0589 413 73V280.591C413 291.637 404.046 300.591 393 300.591H75C63.9543 300.591 55 291.637 55 280.591V73C55 63.059 63.059 55.0001 73 55H166.464C174.15 55 180.934 59.5973 185.634 65.6787C196.598 79.8646 213.781 89 233.098 89C252.414 89 269.597 79.8646 280.561 65.6787C285.262 59.5973 292.045 55 299.731 55H395Z" fill="#000"/>
+</svg>

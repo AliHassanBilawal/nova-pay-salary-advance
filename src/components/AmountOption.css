@@ -1,0 +1,128 @@
+.amount-option {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.amount-option__card {
+  position: relative; /* paints above the footer strip */
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-lg);
+  border: var(--border) solid var(--border-neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--bg-white);
+  text-align: start;
+  /* The selected state eases in rather than snapping: tint, border and the
+     amount's colour all cross-fade over the same 200ms as the radio dot. */
+  transition:
+    background-color var(--duration-base) var(--easing-standard),
+    border-color var(--duration-base) var(--easing-standard),
+    scale var(--duration-fast) var(--easing-standard);
+}
+
+.amount-option__card:active {
+  scale: 0.99;
+}
+
+.amount-option__text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.amount-option__amount {
+  color: var(--gray-700);
+  transition: color var(--duration-base) var(--easing-standard);
+}
+
+.amount-option__cost {
+  color: var(--text-neutral-500);
+}
+
+/* ---- Selected ------------------------------------------------------------ */
+
+.amount-option__card--selected {
+  background: var(--bg-brand-50);
+  border-color: var(--focus-border-brand);
+}
+
+.amount-option__card--selected .amount-option__amount {
+  color: var(--text-brand);
+}
+
+/* The radio. Figma exports it as an image; it is two circles, so it is drawn
+   here instead and inherits its colours from tokens. */
+.amount-option__radio {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--border-neutral-300);
+  border-radius: var(--radius-full);
+  transition:
+    background-color var(--duration-base) var(--easing-standard),
+    border-color var(--duration-base) var(--easing-standard);
+}
+
+.amount-option__card--selected .amount-option__radio {
+  border-color: var(--bg-brand);
+  background: var(--bg-brand);
+}
+
+/*
+  The 8px white dot. Always in the DOM at zero scale so it can grow in when the
+  tier is chosen — a pseudo-element that appears cannot be transitioned.
+*/
+.amount-option__radio::after {
+  content: "";
+  width: var(--spacing-sm);
+  height: var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--bg-white);
+  scale: 0;
+  transition: scale var(--duration-base) var(--easing-standard);
+}
+
+.amount-option__card--selected .amount-option__radio::after {
+  scale: 1;
+}
+
+/* ---- Unavailable --------------------------------------------------------- */
+
+.amount-option__card--locked {
+  background: var(--bg-neutral-50);
+}
+
+.amount-option__card--locked .amount-option__amount {
+  color: var(--disabled-text-neutral-500);
+}
+
+.amount-option__card--locked .amount-option__cost {
+  color: var(--text-gray-400);
+}
+
+/* The strip tucks under the card's bottom edge, so only its own padded row
+   shows — matching the 119px stacked height in Figma. */
+.amount-option__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: calc(-1 * var(--radius-md));
+  padding: calc(var(--radius-md) + var(--spacing-sm)) var(--spacing-lg)
+    var(--spacing-sm);
+  border-radius: var(--radius-md);
+  background: var(--gray-200);
+  color: var(--text-neutral-500);
+}
+
+.amount-option__footer-text {
+  flex: 1;
+}

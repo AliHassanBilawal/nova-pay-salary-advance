@@ -1,0 +1,10 @@
+.advance-sent__specs {
+  display: flex;
+  flex-direction: column;
+}
+
+.advance-sent__divider {
+  width: 100%;
+  height: var(--stroke-hairline);
+  background: var(--border-neutral-200);
+}

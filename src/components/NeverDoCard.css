@@ -1,0 +1,18 @@
+.never-do {
+  gap: var(--spacing-md);
+}
+
+.never-do__title {
+  color: var(--text-gray-800);
+}
+
+.never-do__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  list-style: none;
+}
+
+.never-do__item {
+  color: var(--text-gray-400);
+}

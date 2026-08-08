@@ -1,0 +1,16 @@
+.sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
+  border-radius: var(--radius-device) var(--radius-device) 0 0;
+}
+
+.sheet--white {
+  background: var(--bg-white);
+}
+
+.sheet--muted {
+  background: var(--bg-neutral-50);
+}

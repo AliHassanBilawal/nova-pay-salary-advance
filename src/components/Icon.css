@@ -1,0 +1,13 @@
+.icon {
+  --icon-size: var(--size-icon);
+  display: inline-flex;
+  flex: none;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+/* The exported files carry their own width/height attributes; the box wins. */
+.icon > svg {
+  width: 100%;
+  height: 100%;
+}

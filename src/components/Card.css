@@ -1,0 +1,22 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: var(--spacing-lg);
+  border: var(--border) solid;
+  border-radius: var(--radius-lg);
+  background: var(--bg-white);
+}
+
+.card--card {
+  border-color: var(--border-neutral-200);
+  box-shadow: var(--elevation-card);
+}
+
+.card--panel {
+  border-color: var(--border-neutral-100);
+}
+
+.card--raised {
+  box-shadow: var(--elevation-raised);
+}

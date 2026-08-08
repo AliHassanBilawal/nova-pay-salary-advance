@@ -1,0 +1,36 @@
+.cost-card {
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.cost-card__title {
+  text-align: center;
+}
+
+.cost-card__title--default {
+  color: var(--text-neutral-900);
+}
+
+.cost-card__title--caution {
+  color: var(--text-accent-600);
+}
+
+.cost-card__amount {
+  text-align: center;
+  color: var(--text-brand);
+}
+
+.cost-card__caption {
+  text-align: center;
+  color: var(--text-gray-400);
+}
+
+.cost-card__divider {
+  width: 100%;
+  height: var(--stroke-hairline);
+  background: var(--border-neutral-200);
+}
+
+.cost-card__specs {
+  width: 100%;
+}

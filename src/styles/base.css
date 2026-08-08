@@ -1,0 +1,229 @@
+/* ============================================================================
+   NOVA Pay — reset, type ramp, app shell.
+   Every value here is a token from tokens.css. No literals.
+   ============================================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--family-sans);
+  font-size: var(--size-16);
+  line-height: var(--line-16);
+  color: var(--text-neutral-900);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+/* ----------------------------------------------------------------------------
+   What sits behind the app.
+
+   On a scenario screen every surface ends in the bottom bar's white, so the
+   page behind it is that same white — then a gap, an overscroll or a rounded
+   corner can never reveal anything darker. The picker is the one screen that
+   is dark to its edges, so it keeps the dark canvas.
+   ---------------------------------------------------------------------------- */
+
+html {
+  background: var(--bg-white);
+}
+
+html:has(.picker) {
+  background: var(--night-900);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  /* kills the 300ms tap delay and the grey flash on iOS */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: var(--stroke-focus-ring) solid var(--focus-border-brand);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------------------------
+   The app shell.
+
+   390px is the design width, not a phone frame. On a real phone the shell is
+   100% wide and 100dvh tall, so it fills the screen edge to edge — no bezel,
+   no device radius, no drop shadow. On a desktop it centres at 390px against
+   the canvas colour so the design can be reviewed at its native size.
+   ---------------------------------------------------------------------------- */
+
+.app-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* Exactly the viewport, never more. The safe-area insets are consumed by
+     elements INSIDE this height — the status bar pads itself down from the
+     notch, the bottom bar pads itself up from the home indicator — so they
+     must never be added to the shell's own height. The shell itself does not
+     scroll: only .app-shell__scroll does. */
+  height: 100dvh;
+  overflow: hidden;
+  margin-inline: auto;
+  background: var(--bg-white);
+}
+
+/* Everything above the bottom bar. This is the only thing that scrolls, so
+   when the content fits there is no scrollbar and no overscroll anywhere. */
+.app-shell__scroll {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+}
+
+/* Screens on the advance flow sit on the night gradient. The gradient is set
+   on the shell itself so it reaches under the status bar and the safe areas. */
+/* 390px is the design width, not a cap on phones. A phone wider than 390 —
+   most of them — should still fill edge to edge, or the bottom bar's white
+   stops short of the side edges and the page background shows through. The
+   cap only kicks in on a desktop viewport, where centring is the point. */
+@media (min-width: 600px) {
+  .app-shell {
+    max-width: var(--size-viewport-width);
+  }
+}
+
+/*
+  The night gradient belongs to the scrolling area, not to the shell.
+
+  The shell stays white, so the only thing behind the bottom bar — including
+  behind its rounded top corners, and behind its shadow — is that white. With
+  the gradient on the shell it painted through those corners as two dark
+  notches, and any hairline under the bar showed dark too.
+
+  background-size pins the gradient to the full viewport height so it renders
+  exactly as before, rather than being compressed into the shorter scroll box.
+*/
+.app-shell--night > .app-shell__scroll {
+  background: var(--gradient-night);
+  background-size: 100% 100dvh;
+  background-repeat: no-repeat;
+}
+
+/* ----------------------------------------------------------------------------
+   Type ramp.
+
+   Figma names its text styles Weight/Size — "Bold/30", "Semi Bold/14". These
+   are the twelve steps the six scenarios actually use; the full 64-style ramp
+   is in the Figma Typography page. Tracking goes tight above size 24.
+   ---------------------------------------------------------------------------- */
+
+.type-bold-36 { font-weight: var(--weight-bold);     font-size: var(--size-36); line-height: var(--line-36); letter-spacing: var(--tracking-tighter); }
+.type-bold-30 { font-weight: var(--weight-bold);     font-size: var(--size-30); line-height: var(--line-30); letter-spacing: var(--tracking-tight); }
+.type-bold-28 { font-weight: var(--weight-bold);     font-size: var(--size-28); line-height: var(--line-28); letter-spacing: var(--tracking-tight); }
+.type-bold-24 { font-weight: var(--weight-bold);     font-size: var(--size-24); line-height: var(--line-24); letter-spacing: var(--tracking-normal); }
+.type-bold-22 { font-weight: var(--weight-bold);     font-size: var(--size-22); line-height: var(--line-22); letter-spacing: var(--tracking-normal); }
+
+.type-semibold-20 { font-weight: var(--weight-semibold); font-size: var(--size-20); line-height: var(--line-20); letter-spacing: var(--tracking-normal); }
+.type-semibold-18 { font-weight: var(--weight-semibold); font-size: var(--size-18); line-height: var(--line-18); letter-spacing: var(--tracking-normal); }
+.type-semibold-16 { font-weight: var(--weight-semibold); font-size: var(--size-16); line-height: var(--line-16); letter-spacing: var(--tracking-normal); }
+.type-semibold-14 { font-weight: var(--weight-semibold); font-size: var(--size-14); line-height: var(--line-14); letter-spacing: var(--tracking-normal); }
+.type-semibold-12 { font-weight: var(--weight-semibold); font-size: var(--size-12); line-height: var(--line-12); letter-spacing: var(--tracking-normal); }
+
+.type-medium-16 { font-weight: var(--weight-medium); font-size: var(--size-16); line-height: var(--line-16); letter-spacing: var(--tracking-normal); }
+.type-medium-14 { font-weight: var(--weight-medium); font-size: var(--size-14); line-height: var(--line-14); letter-spacing: var(--tracking-normal); }
+.type-medium-12 { font-weight: var(--weight-medium); font-size: var(--size-12); line-height: var(--line-12); letter-spacing: var(--tracking-normal); }
+
+.type-regular-16 { font-weight: var(--weight-regular); font-size: var(--size-16); line-height: var(--line-16); letter-spacing: var(--tracking-normal); }
+.type-regular-14 { font-weight: var(--weight-regular); font-size: var(--size-14); line-height: var(--line-14); letter-spacing: var(--tracking-normal); }
+
+/* ----------------------------------------------------------------------------
+   Screen transitions.
+
+   A 200ms fade with an 8px slide, and nothing else. Forward moves the incoming
+   screen up into place; back moves it down. Only the entering screen animates —
+   crossfading two full screens would mean two lending screens legible at once,
+   which is worse than a plain cut.
+
+   This is a lending product, so the motion budget is deliberately small: no
+   springs, no overshoot, and nothing that celebrates taking on debt.
+   ---------------------------------------------------------------------------- */
+
+@keyframes screen-enter-forward {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes screen-enter-back {
+  from { opacity: 0; translate: 0 -8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+.screen-motion--forward {
+  animation: screen-enter-forward var(--duration-base) var(--easing-standard);
+}
+
+.screen-motion--back {
+  animation: screen-enter-back var(--duration-base) var(--easing-standard);
+}
+
+/* Screen-reader-only text, for labels the design carries visually but the
+   markup needs stated (radio groups, the late badge). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ----------------------------------------------------------------------------
+   Motion.
+
+   Every transition in the app is declared through these two custom properties,
+   so zeroing them here is enough to honour the preference everywhere.
+   ---------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

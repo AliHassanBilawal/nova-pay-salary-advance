@@ -1,0 +1,37 @@
+.action-button {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  height: var(--size-field);
+  padding-inline: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--easing-standard),
+    scale var(--duration-fast) var(--easing-standard);
+}
+
+.action-button:active {
+  scale: 0.98;
+}
+
+.action-button--secondary {
+  background: var(--bg-white);
+  color: var(--text-brand);
+}
+
+.action-button--secondary:active {
+  background: var(--bg-neutral-100);
+}
+
+.action-button--primary {
+  background: var(--bg-brand);
+  color: var(--text-white);
+}
+
+.action-button--primary:active {
+  background: var(--active-bg-brand-pressed);
+}
